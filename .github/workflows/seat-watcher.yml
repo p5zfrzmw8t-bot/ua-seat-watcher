@@ -1,0 +1,32 @@
+name: UA Seat Watcher
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub often runs these a bit late)
+  workflow_dispatch:         # adds a "Run workflow" button for testing
+
+permissions:
+  contents: write            # lets the job save which seats it already alerted you about
+
+concurrency:
+  group: seat-watcher
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check seats
+        run: python3 ua_seat_watcher.py --once
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+
+      - name: Save alert history
+        run: |
+          git config user.name "seat-watcher"
+          git config user.email "seat-watcher@users.noreply.github.com"
+          git add seat_watcher_state.json
+          git diff --cached --quiet || (git commit -m "Update seat state" && git push)
