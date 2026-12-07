@@ -34,7 +34,7 @@ TERM = "Spring 2027"
 #   - To be alerted when ANY section of a course opens, leave "crns" empty.
 COURSES = [
     {"subject": "BSC",   "number": "242", "crns": ["10130"]},
-    {"subject": "MATH", "number": "125", "crns": ["10131"]},
+    {"subject": "BSC", "number": "242", "crns": ["10131"]},
 ]
 
 # How often to check, in minutes. Please keep this at 2 or more - it's a
